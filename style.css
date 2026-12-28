@@ -1,0 +1,449 @@
+:root {
+  color-scheme: light;
+  --page: #f3f6fb;
+  --surface: #ffffff;
+  --surface-muted: #f7f9fc;
+  --ink: #000000;
+  --muted: #000000;
+  --caption: #64748b;
+  --line: #eadbdb;
+  --accent: #7d1414;
+  --accent-dark: #620e0e;
+  --accent-soft: #f8eaea;
+  --shadow: 0 12px 32px rgb(23 36 59 / 7%);
+}
+
+* {
+  box-sizing: border-box;
+  border-radius: 0 !important;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.dashboard {
+  width: min(1480px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 38px 0 56px;
+}
+
+.page-header {
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  letter-spacing: -0.04em;
+}
+
+.page-intro {
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+  text-align: right !important;
+}
+
+.page-intro-name {
+  color: var(--accent);  
+  font-weight: bold;
+  margin: 9px 0 0;
+  font-size: 1rem;
+  text-align: right !important;
+}
+
+.app-tabs-shell {
+  display: block;
+  width: 100%;
+}
+
+.app-tabs-list {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(140px, 1fr));
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 0;
+  padding: 0;
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.top-tab {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  margin: 0;
+  padding: 12px 10px !important;
+  background: var(--surface) !important;
+  border: 0 !important;
+  border-right: 1px solid var(--line) !important;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center !important;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.top-tab:last-child {
+  border-right: 0 !important;
+}
+
+.top-tab:hover {
+  color: var(--accent-dark) !important;
+  background: var(--surface-muted) !important;
+}
+
+.top-tab--selected {
+  color: #fff !important;
+  background: var(--accent-dark) !important;
+  box-shadow: inset 0 -3px 0 var(--accent);
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 24px 0 14px;
+}
+
+.metric-grid--secondary {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+
+.metric-card {
+  min-height: 112px;
+  padding: 18px;
+  background: var(--surface-muted);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+}
+
+.metric-label {
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.metric-value {
+  margin-top: 12px;
+  color: var(--ink);
+  font-size: 1.8rem;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.chart-card {
+  min-width: 0;
+  margin: 0;
+}
+
+.chart-summary {
+  margin: 0 12px 18px;
+  color: var(--caption);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.app-tab-content .overview-grid > .chart-card {
+  min-width: 0;
+}
+
+.app-tab-content .overview-grid .js-plotly-plot {
+  margin: 0;
+}
+
+.app-tab-content {
+  min-width: 0;
+  min-height: 70vh;
+  padding: clamp(20px, 3vw, 34px);
+  margin-top: 16px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.app-tab-content h2 {
+  margin: 0 0 20px;
+  font-size: 1.55rem;
+  letter-spacing: -0.025em;
+}
+
+.app-tab-content h3 {
+  margin: 28px 0 12px;
+  font-size: 1.08rem;
+}
+
+.project-guide {
+  margin-bottom: 24px;
+  padding: 18px 22px;
+  background: var(--surface-muted);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+}
+
+.project-guide h3 {
+  margin-top: 0;
+}
+
+.project-guide p:last-child {
+  margin-bottom: 0;
+}
+
+.app-tab-content p {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.app-tab-content button {
+  margin: 14px 0;
+  padding: 11px 17px;
+  color: #fff;
+  background: var(--accent);
+  border: 0;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.app-tab-content button:hover {
+  background: var(--accent-dark);
+  transform: translateY(-1px);
+}
+
+.app-tab-content button:focus-visible,
+.top-tab:focus-visible {
+  outline: 3px solid #c97878;
+  outline-offset: 2px;
+}
+
+.app-tab-content .dash-table-container {
+  margin: 12px 0 22px;
+}
+
+.app-tab-content .dash-spreadsheet-container .dash-spreadsheet-inner th {
+  background: var(--surface-muted) !important;
+  color: var(--ink) !important;
+  font-weight: 700 !important;
+}
+
+.app-tab-content .dash-spreadsheet-container .dash-spreadsheet-inner td {
+  color: var(--ink) !important;
+}
+
+.app-tab-content .Select-control,
+.app-tab-content .Select-menu-outer {
+  border-color: var(--line);
+}
+
+.app-tab-content .Select-control {
+  min-height: 42px;
+  background: var(--accent-dark);
+}
+
+.app-tab-content .Select-placeholder,
+.app-tab-content .Select-value-label {
+  color: #fff !important;
+}
+
+.app-tab-content .Select--multi .Select-value,
+.app-tab-content .Select--multi .Select-value-label {
+  color: #fff !important;
+}
+
+.app-tab-content .Select--multi .Select-control,
+.app-tab-content .Select--multi .Select-control * {
+  color: #fff !important;
+}
+
+.app-tab-content .dash-dropdown-value {
+  color: #fff !important;
+}
+
+.app-tab-content .Select-arrow {
+  border-color: #fff transparent transparent;
+}
+
+/* Dash's current dropdown implementation uses these classes. */
+.app-tab-content .dash-dropdown,
+.app-tab-content .dash-dropdown-trigger,
+.app-tab-content .dash-dropdown-value,
+.app-tab-content .dash-dropdown-value-item,
+.app-tab-content .dash-dropdown-value-count,
+.app-tab-content .dash-dropdown-trigger-icon,
+.app-tab-content .dash-dropdown-placeholder {
+  color: #fff !important;
+}
+
+.app-tab-content .dash-dropdown-trigger-icon,
+.app-tab-content .dash-dropdown-trigger-icon * {
+  fill: #fff !important;
+  stroke: #fff !important;
+}
+
+.app-tab-content .dash-dropdown-clear,
+.app-tab-content .dash-dropdown-clear svg {
+  color: #fff !important;
+  fill: #fff !important;
+  stroke: #fff !important;
+}
+
+.app-tab-content .dash-dropdown-value-count {
+  background: transparent !important;
+}
+
+.app-tab-content .Select-menu-outer {
+  background: var(--surface);
+}
+
+.app-tab-content .Select-option {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.app-tab-content .Select-option.is-focused {
+  color: var(--ink);
+  background: var(--accent-soft);
+}
+
+.app-tab-content .Select.is-focused > .Select-control {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgb(125 20 20 / 12%);
+}
+
+.app-tab-content .dash-checklist label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 8px 18px 8px 0;
+  color: var(--ink);
+}
+
+.app-tab-content .rc-slider-track,
+.app-tab-content .rc-slider-dot-active {
+  background-color: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+
+.app-tab-content .rc-slider-mark-text-active {
+  color: var(--accent) !important;
+}
+
+.app-tab-content .rc-slider-handle {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px rgb(125 20 20 / 12%);
+}
+
+#hypothesis-1-age .rc-slider-track,
+#hypothesis-1-age .rc-slider-dot-active,
+.age-range-slider .dash-slider-range,
+.age-range-slider .dash-slider-dot-active {
+  background-color: #620e0e !important;
+  border-color: #620e0e !important;
+}
+
+#hypothesis-1-age .rc-slider-mark-text-active,
+.age-range-slider .dash-slider-mark-text-active {
+  color: #620e0e !important;
+}
+
+#hypothesis-1-age .rc-slider-handle,
+#hypothesis-1-age .rc-slider-handle-1,
+#hypothesis-1-age .rc-slider-handle-2,
+#hypothesis-1-age .rc-slider-handle:hover,
+#hypothesis-1-age .rc-slider-handle:active,
+#hypothesis-1-age .rc-slider-handle:focus,
+.age-range-slider .dash-slider-thumb,
+.age-range-slider .dash-slider-thumb:hover,
+.age-range-slider .dash-slider-thumb:active,
+.age-range-slider .dash-slider-thumb:focus {
+  background-color: #fff !important;
+  border: 2px solid #620e0e !important;
+  box-shadow: 0 0 0 3px rgb(98 14 14 / 18%) !important;
+  opacity: 1 !important;
+}
+
+#hypothesis-1-age .rc-slider-dot-active {
+  background-color: #d22f2f !important;
+  border-color: #d22f2f !important;
+}
+
+#hypothesis-1-age .rc-slider-tooltip-inner {
+  color: #fff !important;
+  background-color: #d22f2f !important;
+  border-color: #d22f2f !important;
+  box-shadow: 0 2px 8px rgb(210 47 47 / 20%);
+}
+
+#hypothesis-1-age .rc-slider-tooltip-arrow-inner {
+  border-bottom-color: #d22f2f !important;
+}
+
+.app-tab-content input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+
+.app-tab-content .js-plotly-plot {
+  margin: 12px 0 24px;
+}
+
+@media (max-width: 760px) {
+  .dashboard {
+    width: min(100% - 24px, 640px);
+    padding-top: 24px;
+  }
+
+  .app-tabs-list {
+    grid-template-columns: repeat(6, minmax(135px, 1fr));
+  }
+
+  .top-tab {
+    min-height: 48px;
+    padding: 9px 8px !important;
+  }
+
+  .app-tab-content {
+    min-height: 60vh;
+    padding: 18px;
+  }
+
+  .metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .overview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
